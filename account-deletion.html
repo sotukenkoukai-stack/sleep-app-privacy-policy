@@ -4,229 +4,595 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>アカウント削除について</title>
+  <meta name="description" content="睡眠管理アプリのアカウント削除方法、削除対象、データの保存期間およびバックアップについて説明します。">
+  <title>アカウント削除について｜睡眠管理アプリ</title>
+
+  <style>
+    /* 全体 */
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 24px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f3f6fa;
+      color: #333d4b;
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        "Noto Sans JP",
+        "Hiragino Kaku Gothic ProN",
+        "Meiryo",
+        sans-serif;
+      line-height: 1.9;
+      font-size: 15px;
+    }
+
+    a {
+      color: #2463a6;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* ページ全体 */
+    .container {
+      width: min(900px, calc(100% - 32px));
+      margin: 40px auto;
+    }
+
+    .page {
+      background: #ffffff;
+      border: 1px solid #e5eaf0;
+      border-radius: 14px;
+      padding: 48px 56px;
+      box-shadow: 0 4px 18px rgba(30, 50, 80, 0.05);
+    }
+
+    /* ヘッダー */
+    .page-header {
+      padding-bottom: 28px;
+      border-bottom: 1px solid #e5eaf0;
+      margin-bottom: 32px;
+    }
+
+    .page-label {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 4px 12px;
+      background: #eaf2fc;
+      color: #28619b;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      color: #243b55;
+      font-size: 30px;
+      line-height: 1.5;
+    }
+
+    .intro {
+      margin: 0;
+      color: #596779;
+    }
+
+    /* 目次 */
+    .toc {
+      margin: 0 0 40px;
+      padding: 24px 28px;
+      background: #f7f9fc;
+      border: 1px solid #e5eaf0;
+      border-radius: 10px;
+    }
+
+    .toc-title {
+      margin: 0 0 12px;
+      color: #344b65;
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    .toc ol {
+      margin: 0;
+      padding-left: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 28px;
+    }
+
+    .toc li {
+      padding: 2px 0;
+    }
+
+    .toc a {
+      color: #3e5f82;
+    }
+
+    /* 各セクション */
+    section {
+      margin-top: 42px;
+      scroll-margin-top: 20px;
+    }
+
+    h2 {
+      margin: 0 0 22px;
+      padding: 12px 16px;
+      background: #edf3fa;
+      border-left: 5px solid #4d79a8;
+      border-radius: 4px;
+      color: #294866;
+      font-size: 21px;
+      line-height: 1.5;
+    }
+
+    h3 {
+      margin: 28px 0 12px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid #e7ebf0;
+      color: #3d5875;
+      font-size: 17px;
+    }
+
+    p {
+      margin: 0 0 16px;
+    }
+
+    ul,
+    ol {
+      margin: 12px 0 22px;
+      padding-left: 28px;
+    }
+
+    li {
+      margin-bottom: 7px;
+      padding-left: 3px;
+    }
+
+    /* 手続きのステップ */
+    .steps {
+      margin: 16px 0 24px;
+      padding: 20px 24px;
+      background: #f8fafc;
+      border: 1px solid #e5eaf0;
+      border-radius: 9px;
+    }
+
+    .steps li {
+      margin-bottom: 10px;
+    }
+
+    .steps li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 強調ボックス */
+    .info-box {
+      margin: 22px 0;
+      padding: 18px 22px;
+      background: #f3f7fb;
+      border: 1px solid #dce7f2;
+      border-radius: 8px;
+    }
+
+    .info-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .warning-box {
+      margin: 22px 0;
+      padding: 18px 22px;
+      background: #fff8ed;
+      border: 1px solid #f0dfc4;
+      border-radius: 8px;
+    }
+
+    .warning-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .box-title {
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #344b65;
+    }
+
+    /* メールリンク */
+    .email-box {
+      margin: 18px 0;
+      padding: 18px 22px;
+      background: #f7f9fc;
+      border: 1px solid #e1e8f0;
+      border-radius: 8px;
+    }
+
+    .email-address {
+      margin: 5px 0 12px;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    .email-button {
+      display: inline-block;
+      padding: 9px 18px;
+      background: #376d9f;
+      color: #ffffff;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+
+    .email-button:hover {
+      background: #285780;
+      text-decoration: none;
+    }
+
+    .small-note {
+      margin-top: 10px;
+      color: #657386;
+      font-size: 13px;
+    }
+
+    /* フッター */
+    .page-footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid #e5eaf0;
+      color: #697789;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .privacy-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-weight: bold;
+    }
+
+    /* スマートフォン対応 */
+    @media (max-width: 640px) {
+      body {
+        font-size: 14px;
+        line-height: 1.85;
+      }
+
+      .container {
+        width: 100%;
+        margin: 0;
+      }
+
+      .page {
+        padding: 28px 20px;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      h2 {
+        font-size: 18px;
+        padding: 10px 12px;
+      }
+
+      h3 {
+        font-size: 16px;
+      }
+
+      .toc {
+        padding: 18px;
+      }
+
+      .toc ol {
+        grid-template-columns: 1fr;
+        gap: 3px;
+      }
+
+      .steps,
+      .info-box,
+      .warning-box,
+      .email-box {
+        padding: 15px 17px;
+      }
+
+      section {
+        margin-top: 34px;
+      }
+    }
+  </style>
 </head>
+
 <body>
+  <main class="container">
+    <article class="page">
 
-  <h1>アカウント削除について（仮掲載）</h1>
+      <header class="page-header">
+        <span class="page-label">ACCOUNT INFORMATION</span>
+        <h1>アカウント削除について</h1>
+        <p class="intro">
+          睡眠管理アプリをご利用いただきありがとうございます。<br>
+          本アプリのアカウントおよび関連データの削除を希望される場合は、
+          以下の方法で削除を申請してください。
+        </p>
+      </header>
 
-  <p>睡眠管理アプリをご利用いただきありがとうございます。</p>
+      <nav class="toc" aria-label="目次">
+        <p class="toc-title">目次</p>
+        <ol>
+          <li><a href="#section1">削除依頼の方法</a></li>
+          <li><a href="#section2">削除手続きの流れ</a></li>
+          <li><a href="#section3">削除対象となる情報</a></li>
+          <li><a href="#section4">端末内に保存されたデータ</a></li>
+          <li><a href="#section5">バックアップデータ</a></li>
+          <li><a href="#section6">その他のデータの保存期間</a></li>
+          <li><a href="#section7">注意事項</a></li>
+        </ol>
+      </nav>
 
-  <p>
-    本アプリのアカウントおよび関連データの削除を希望される場合は、
-    以下の方法で削除を申請してください。
-  </p>
+      <section id="section1">
+        <h2>1. 削除依頼の方法</h2>
 
-  <h2>1. 削除依頼の方法</h2>
+        <p>
+          アカウント削除は、以下のいずれかの方法で申請できます。
+        </p>
 
-  <p>アカウント削除は、以下のいずれかの方法で申請できます。</p>
+        <h3>1.1 本アプリから申請する場合</h3>
 
-  <h3>1.1 本アプリから申請する場合</h3>
+        <p>
+          本アプリ内のアカウント削除機能を利用して、削除を申請してください。
+        </p>
 
-  <p>
-    本アプリ内のアカウント削除機能を利用して、削除を申請してください。
-  </p>
+        <h3>1.2 Webページから申請する場合</h3>
 
-  <h3>1.2 Webページから申請する場合</h3>
+        <p>
+          以下のメールアドレス宛てに、アカウント削除を希望する旨をご連絡ください。
+        </p>
 
-  <p>
-    以下のメールアドレス宛てに、アカウント削除を希望する旨をご連絡ください。
-  </p>
+        <div class="email-box">
+          <strong>削除依頼先</strong>
+          <p class="email-address">［開発者メールアドレス］</p>
+          <a class="email-button"
+             href="mailto:【開発者メールアドレス】?subject=アカウント削除依頼">
+            メールで削除を依頼する
+          </a>
+        </div>
 
-  <p>
-    <strong>削除依頼先：［開発者メールアドレス］</strong>
-  </p>
+        <p>メールには、以下の内容を記載してください。</p>
 
-  <p>
-    <a href="mailto:【開発者メールアドレス】?subject=アカウント削除依頼">
-      メールで削除を依頼する
-    </a>
-  </p>
+        <ul>
+          <li>本アプリに登録したメールアドレス</li>
+          <li>アカウント削除を希望する旨</li>
+        </ul>
 
-  <p>メールには、以下の内容を記載してください。</p>
+        <p>
+          申請を受け付けた後、記載されたメールアドレスが本アプリのデータベースに
+          登録されていることを確認し、管理者が該当するアカウントおよび関連データの
+          削除を行います。
+        </p>
+      </section>
 
-  <ul>
-    <li>本アプリに登録したメールアドレス</li>
-    <li>アカウント削除を希望する旨</li>
-  </ul>
+      <section id="section2">
+        <h2>2. 削除手続きの流れ</h2>
 
-  <p>
-    申請を受け付けた後、記載されたメールアドレスが本アプリのデータベースに
-    登録されていることを確認し、管理者が該当するアカウントおよび関連データの
-    削除を行います。
-  </p>
+        <h3>本アプリから申請する場合</h3>
 
-  <h2>2. 削除手続きの流れ</h2>
+        <ol class="steps">
+          <li>利用者が本アプリ内のアカウント削除機能を利用する。</li>
+          <li>アカウントおよび関連データの削除処理が実行される。</li>
+        </ol>
 
-  <h3>本アプリから申請する場合</h3>
+        <h3>Webページから申請する場合</h3>
 
-  <ol>
-    <li>利用者が本アプリ内のアカウント削除機能を利用する。</li>
-    <li>アカウントおよび関連データの削除処理が実行される。</li>
-  </ol>
+        <ol class="steps">
+          <li>利用者が開発者メールアドレス宛てにアカウント削除依頼メールを送信する。</li>
+          <li>
+            管理者が、メールに記載されたメールアドレスが本アプリのデータベースに
+            登録されていることを確認する。
+          </li>
+          <li>
+            確認後、管理者が該当するアカウントおよび関連データを削除する。
+          </li>
+          <li>
+            削除処理の完了後、管理者が削除依頼を送信されたメールアドレス宛てに、
+            削除が完了した旨を連絡する。
+            <p class="small-note">
+              ※削除完了のメールは開発者が手動で送信するため、
+              削除処理の完了後、連絡までに時間がかかる場合があります。
+              削除状況について確認したい場合は、お手数ですが、再度お問い合わせください。
+            </p>
+          </li>
+        </ol>
 
-  <h3>Webページから申請する場合</h3>
+        <div class="info-box">
+          <p class="box-title">削除処理にかかる期間</p>
+          <p>
+            Webページからの削除依頼については、必要な情報がそろった申請を受け付けた日から、
+            原則として3営業日以内に通常のデータベースに保存されたアカウントおよび
+            関連データの削除処理を完了します。
+          </p>
+          <p>
+            ここでいう営業日とは、土曜日、日曜日および祝日を除く日を指します。
+            削除完了メールは、削除処理の完了後に別途送信します。
+          </p>
+        </div>
+      </section>
 
-  <ol>
-    <li>利用者が開発者メールアドレス宛てにアカウント削除依頼メールを送信する。</li>
-    <li>
-      管理者が、メールに記載されたメールアドレスが本アプリのデータベースに
-      登録されていることを確認する。
-    </li>
-    <li>
-      確認後、管理者が該当するアカウントおよび関連データを削除する。
-    </li>
-    <li>
-      削除処理の完了後、管理者が削除依頼を送信されたメールアドレス宛てに、
-      削除が完了した旨を連絡する。
-      <br>
-      ※削除完了のメールは開発者が手動で送信するため、
-      削除処理の完了後、連絡までに時間がかかる場合があります。
-      削除状況について確認したい場合は、お手数ですが、再度お問い合わせください。
-    </li>
-  </ol>
+      <section id="section3">
+        <h2>3. 削除対象となる情報</h2>
 
-  <p>
-    Webページからの削除依頼については、必要な情報がそろった申請を受け付けた日から、
-    原則として3営業日以内に通常のデータベースに保存されたアカウントおよび
-    関連データの削除処理を完了します。
-    ここでいう営業日とは、土曜日、日曜日および祝日を除く日を指します。
-    削除完了メールは、削除処理の完了後に別途送信します。
-  </p>
+        <p>
+          アカウント削除時には、通常の保存期間が設定されている情報も含め、
+          通常のデータベースに保存されたアカウントに関連付けられた以下の情報を
+          削除対象とします。
+        </p>
 
-  <h2>3. 削除対象となる情報</h2>
+        <ul>
+          <li>アカウント情報</li>
+          <li>加速度センサーから取得したデータ</li>
+          <li>睡眠計測の開始・終了日時および睡眠状態の判定結果</li>
+          <li>睡眠結果および睡眠履歴の表示に必要な情報</li>
+          <li>管理者による参照・管理のために保存している起床記録</li>
+          <li>ミッション実行履歴</li>
+          <li>その他、アカウントに関連付けられたデータ</li>
+        </ul>
 
-  <p>
-    アカウント削除時には、通常の保存期間が設定されている情報も含め、
-    通常のデータベースに保存されたアカウントに関連付けられた以下の情報を
-    削除対象とします。
-  </p>
+        <div class="warning-box">
+          <p>
+            ただし、システムのバックアップに含まれる情報については、
+            個別の削除対象外とし、別途定める保存期間および削除方針に従って処理します。
+            詳しくは「5. バックアップデータについて」をご確認ください。
+          </p>
+        </div>
+      </section>
 
-  <ul>
-    <li>アカウント情報</li>
-    <li>加速度センサーから取得したデータ</li>
-    <li>睡眠計測の開始・終了日時および睡眠状態の判定結果</li>
-    <li>睡眠結果および睡眠履歴の表示に必要な情報</li>
-    <li>管理者による参照・管理のために保存している起床記録</li>
-    <li>ミッション実行履歴</li>
-    <li>その他、アカウントに関連付けられたデータ</li>
-  </ul>
+      <section id="section4">
+        <h2>4. 端末内に保存されたデータについて</h2>
 
-  <p>
-    ただし、システムのバックアップに含まれる情報については、
-    個別の削除対象外とし、別途定める保存期間および削除方針に従って処理します。
-    詳しくは「5. バックアップデータについて」をご確認ください。
-  </p>
+        <p>
+          アカウント削除を行うと、通常のデータベースに保存されたサーバー上の
+          アカウントおよび関連データが削除されます。
+          その後は本アプリにログインできなくなり、
+          サーバー上に保存された利用者データを本アプリから参照することはできなくなります。
+        </p>
 
-  <h2>4. 端末内に保存されたデータについて</h2>
+        <div class="warning-box">
+          <p>
+            なお、アカウント削除によって、端末内に保存されたデータそのものが
+            物理的に削除されることを保証するものではありません。
+          </p>
+        </div>
 
-  <p>
-    アカウント削除を行うと、通常のデータベースに保存されたサーバー上の
-    アカウントおよび関連データが削除されます。
-    その後は本アプリにログインできなくなり、
-    サーバー上に保存された利用者データを本アプリから参照することはできなくなります。
-  </p>
+        <p>
+          また、利用者が本アプリの管理対象外である端末内の保存領域や
+          外部のクラウドサービスなどにデータを保存している場合は、
+          アカウント削除処理では削除されません。
+          その場合は、該当する保存先から利用者自身でデータを削除してください。
+        </p>
+      </section>
 
-  <p>
-    なお、アカウント削除によって、端末内に保存されたデータそのものが
-    物理的に削除されることを保証するものではありません。
-  </p>
+      <section id="section5">
+        <h2>5. バックアップデータについて</h2>
 
-  <p>
-    また、利用者が本アプリの管理対象外である端末内の保存領域や
-    外部のクラウドサービスなどにデータを保存している場合は、
-    アカウント削除処理では削除されません。
-    その場合は、該当する保存先から利用者自身でデータを削除してください。
-  </p>
+        <p>
+          本アプリのデータベースにはSupabaseを利用しており、
+          公開後はSupabase Proプランのバックアップ機能によって、
+          データベースのバックアップが毎日自動的に取得されます。
+        </p>
 
-  <h2>5. バックアップデータについて</h2>
+        <div class="info-box">
+          <p class="box-title">バックアップの保存期間</p>
+          <p>
+            Supabaseのバックアップは直近7日分保持されるため、
+            アカウント削除後も、削除前に取得されたバックアップ内に
+            該当アカウントの情報が残る場合があります。
+          </p>
+        </div>
 
-  <p>
-    本アプリのデータベースにはSupabaseを利用しており、
-    公開後はSupabase Proプランのバックアップ機能によって、
-    データベースのバックアップが毎日自動的に取得されます。
-  </p>
+        <p>
+          バックアップ内の情報は、Supabaseが定めるバックアップの保存期間に従って管理され、
+          保存期間の経過に伴い順次削除されます。
+          バックアップ内の個別データの削除時期は、バックアップの取得状況や
+          Supabase側の管理に依存します。
+        </p>
 
-  <p>
-    Supabaseのバックアップは直近7日分保持されるため、
-    アカウント削除後も、削除前に取得されたバックアップ内に
-    該当アカウントの情報が残る場合があります。
-  </p>
+        <p>
+          バックアップ内の個別データについて削除を依頼する場合も、
+          対応可否や削除時期はSupabase側の判断によるため、
+          運営者が具体的な削除日時を保証することはできません。
+        </p>
 
-  <p>
-    バックアップ内の情報は、Supabaseが定めるバックアップの保存期間に従って管理され、
-    保存期間の経過に伴い順次削除されます。
-    バックアップ内の個別データの削除時期は、バックアップの取得状況や
-    Supabase側の管理に依存します。
-  </p>
+        <div class="warning-box">
+          <p class="box-title">バックアップからの復元について</p>
+          <p>
+            また、バックアップからデータベースを復元した際に、
+            削除済みアカウントの情報が復元される場合があります。
+            その場合は、バックアップからの復元作業完了後、
+            削除済みアカウントの管理情報一覧と照合し、
+            該当するアカウントおよび関連データを再度削除します。
+          </p>
+        </div>
+      </section>
 
-  <p>
-    バックアップ内の個別データについて削除を依頼する場合も、
-    対応可否や削除時期はSupabase側の判断によるため、
-    運営者が具体的な削除日時を保証することはできません。
-  </p>
+      <section id="section6">
+        <h2>6. その他のデータの保存期間について</h2>
 
-  <p>
-    また、バックアップからデータベースを復元した際に、
-    削除済みアカウントの情報が復元される場合があります。
-    その場合は、バックアップからの復元作業完了後、
-    削除済みアカウントの管理情報一覧と照合し、
-    該当するアカウントおよび関連データを再度削除します。
-  </p>
+        <p>
+          アカウント削除が行われていない場合、本アプリでは、
+          情報の種類に応じて以下の保存期間を設定します。
+          アカウント削除時のデータの取扱いについては、
+          「3. 削除対象となる情報」および
+          「5. バックアップデータについて」をご確認ください。
+        </p>
 
-  <h2>6. その他のデータの保存期間について</h2>
+        <ul>
+          <li>
+            <strong>加速度センサーの生データおよび起床記録の元データ：</strong>
+            対応する睡眠計測の終了日時から72時間以上保持した後、
+            毎日午前3時（日本時間）に実行する日次削除処理によって削除します。
+          </li>
+          <li>
+            <strong>システムログおよびエラー情報：</strong>
+            記録から72時間保存した後、自動削除します。
+          </li>
+          <li>
+            <strong>端末内の未送信データ：</strong>
+            対応する睡眠計測の終了日時から最大72時間保持し、
+            その後、自動削除します。
+          </li>
+        </ul>
 
-  <p>
-    アカウント削除が行われていない場合、本アプリでは、
-    情報の種類に応じて以下の保存期間を設定します。
-    アカウント削除時のデータの取扱いについては、
-    「3. 削除対象となる情報」および
-    「5. バックアップデータについて」をご確認ください。
-  </p>
+        <p>
+          なお、端末内の未送信データが72時間を経過して削除された場合は、
+          利用者にその旨を通知します。
+        </p>
+      </section>
 
-  <ul>
-    <li>
-      加速度センサーの生データおよび起床記録の元データ：
-      対応する睡眠計測の終了日時から72時間以上保持した後、
-      毎日午前3時（日本時間）に実行する日次削除処理によって削除します。
-    </li>
-    <li>
-      システムログおよびエラー情報：
-      記録から72時間保存した後、自動削除します。
-    </li>
-    <li>
-      端末内の未送信データ：
-      対応する睡眠計測の終了日時から最大72時間保持し、
-      その後、自動削除します。
-    </li>
-  </ul>
+      <section id="section7">
+        <h2>7. 注意事項</h2>
 
-  <p>
-    なお、端末内の未送信データが72時間を経過して削除された場合は、
-    利用者にその旨を通知します。
-  </p>
+        <p>
+          アカウント削除が完了すると、通常のデータベースから削除された情報は
+          本アプリから参照できなくなります。
+        </p>
 
-  <h2>7. 注意事項</h2>
+        <p>
+          また、バックアップに含まれる情報については、
+          前述の保存および削除方針に従って処理されます。
+        </p>
 
-  <p>
-    アカウント削除が完了すると、通常のデータベースから削除された情報は
-    本アプリから参照できなくなります。
-  </p>
+        <p>
+          アカウント削除に関する詳細は、以下のプライバシーポリシーをご確認ください。
+        </p>
 
-  <p>
-    また、バックアップに含まれる情報については、
-    前述の保存および削除方針に従って処理されます。
-  </p>
+        <div class="info-box">
+          <p class="box-title">関連ページ</p>
+          <a class="privacy-link"
+             href="https://sotukenkoukai-stack.github.io/sleep-app-privacy-policy/index.html">
+            プライバシーポリシーはこちら →
+          </a>
+        </div>
+      </section>
 
-  <p>
-    アカウント削除に関する詳細は、以下のプライバシーポリシーをご確認ください。
-  </p>
+      <footer class="page-footer">
+        <p>睡眠管理アプリ</p>
+        <p>アカウント削除に関するご案内</p>
+      </footer>
 
-  <p>
-    <a href="https://sotukenkoukai-stack.github.io/sleep-app-privacy-policy/index.html">
-      プライバシーポリシーはこちら
-    </a>
-  </p>
-
+    </article>
+  </main>
 </body>
 </html>
